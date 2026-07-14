@@ -72,34 +72,82 @@ READ_SECTION_SCHEMA = {
 }
 
 
-# ==== GitHub: 只读 tool ==================================================
+# ==== Local Git: 只读 tool (D3 决策修订: gh CLI → local git) ==============
 
-LIST_MY_COMMITS_SCHEMA = {
+LIST_LOCAL_REPOS_SCHEMA = {
     "type": "function",
     "function": {
-        "name": "list_my_commits",
+        "name": "list_local_repos",
         "description": (
-            "拉取当前用户在 GitHub 上的最近 commit 列表 (通过 gh CLI)。"
-            "每条包含 commit hash / message / repo / 提交日期。"
-            "适用场景: 用户问'最近做了什么'、'本周提交了什么' 时使用。"
+            "列出本地可用的 git 仓库路径列表。"
+            "每条包含 path / exists / is_git_repo。"
+            "适用场景: 用户问'最近做了什么'、'git 复盘'时,先调此 tool 拿仓库路径,再传给 list_local_commits。"
+            "**不要自己猜 repo_path**,一定要通过这个 tool 拿。"
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+        },
+    },
+}
+
+
+LIST_LOCAL_COMMITS_SCHEMA = {
+    "type": "function",
+    "function": {
+        "name": "list_local_commits",
+        "description": (
+            "列出指定本地仓库最近 N 天的 commit (通过 git log)。"
+            "每条包含 hash / author / date / message。"
+            "适用场景: 用户问'最近做了什么'、'本周提交了什么'、'git 复盘'时使用。"
+            "**前置**: repo_path 必须先从 list_local_repos 拿, 不要自己拼。"
         ),
         "parameters": {
             "type": "object",
             "properties": {
+                "repo_path": {
+                    "type": "string",
+                    "description": "仓库绝对路径, 从 list_local_repos 返回值取。",
+                },
                 "days": {
                     "type": "integer",
-                    "description": "回溯天数,默认 7 天。",
+                    "description": "回溯天数, 默认 7, 上限 365。必须是正整数。",
                     "default": 7,
                 },
-                "repo": {
+                "author": {
                     "type": "string",
-                    "description": (
-                        "限定单个仓库,格式 owner/repo (如 qq907587824/xxx)。"
-                        "不传则搜所有仓库。"
-                    ),
+                    "description": "可选作者过滤 (支持 name 或 email 子串, 如 'Azr.')。不传则返回所有作者。",
                 },
             },
-            "required": [],
+            "required": ["repo_path"],
+        },
+    },
+}
+
+
+READ_COMMIT_DIFF_SCHEMA = {
+    "type": "function",
+    "function": {
+        "name": "read_commit_diff",
+        "description": (
+            "读单个 commit 的完整 diff (通过 git show), 超过 500 行会截断并标记 [TRUNCATED]。"
+            "适用场景: list_local_commits 返回的 message 不足以理解改动时, 用此 tool 拿详情。"
+            "**前置**: commit_hash 必须从 list_local_commits 返回值取, 不要自己拼十六进制。"
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "repo_path": {
+                    "type": "string",
+                    "description": "仓库绝对路径, 从 list_local_repos 返回值取。",
+                },
+                "commit_hash": {
+                    "type": "string",
+                    "description": "commit hash (4-40 位十六进制), 从 list_local_commits 返回值取。",
+                },
+            },
+            "required": ["repo_path", "commit_hash"],
         },
     },
 }
@@ -150,7 +198,17 @@ CREATE_NOTE_SCHEMA = {
 ALL_SCHEMAS = [
     SEARCH_NOTES_SCHEMA,
     READ_SECTION_SCHEMA,
-    LIST_MY_COMMITS_SCHEMA,
+    LIST_LOCAL_REPOS_SCHEMA,
+    LIST_LOCAL_COMMITS_SCHEMA,
+    READ_COMMIT_DIFF_SCHEMA,
     CREATE_NOTE_SCHEMA,
 ]
-"""D2 反证实验版: 4 个 schema (加了 read_section). Phase 3 会扩到 8 个."""
+"""
+D3 版: 6 个 schema
+    - Obsidian 只读: search_notes / read_section (D2 继承)
+    - Local Git 只读: list_local_repos / list_local_commits / read_commit_diff (D3 新增)
+    - Obsidian 写入: create_note (D2 继承, 仍是 mock 不写盘)
+
+D3 移除:
+    - list_my_commits (gh CLI 版, 假成功但空)
+"""

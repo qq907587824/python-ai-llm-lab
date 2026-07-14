@@ -23,8 +23,7 @@ from typing import Any
 from openai import OpenAI
 
 from p4_tool_agent import config
-from p4_tool_agent.tools.mock import TOOL_DISPATCH
-from p4_tool_agent.tools.schemas import ALL_SCHEMAS
+from p4_tool_agent.tools import ALL_SCHEMAS, TOOL_DISPATCH
 
 
 @dataclass

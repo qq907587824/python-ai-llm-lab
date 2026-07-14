@@ -57,15 +57,30 @@ D2 实测 200 字时 LLM 从来不追问,砍到 50 字看是否触发第二层�
 """
 
 
-# ==== GitHub 侧配置 =====================================================
-GITHUB_USER: str = "qq907587824"
-"""GitHub username. Preflight 已通过 gh auth login 确认."""
+# ==== Local Git 侧配置 (D3 决策: 本地 git 替代远程 GitHub) ==============
+# 决策历史见 P4_ToolUse_Agent.md §3.3:
+#   D3 preflight 时发现 gh CLI "假成功但空" (qq907587824 公开 events = []),
+#   改用本地 git subprocess. 面试可讲的教科书案例.
 
-GITHUB_DEFAULT_DAYS: int = 7
-"""list_my_commits 默认时间窗口."""
+KNOWN_REPOS: tuple[str, ...] = (
+    str(PROJECT_ROOT),
+)
+"""
+list_local_repos 从此读. 目前只挂 python-AI/ 自己.
+D3 之后可扩到 cli/ 上层等其他仓, 加入前必须实测 git log 有真数据.
+"""
 
-GH_CLI_TIMEOUT: int = 30
-"""gh CLI 子进程超时 (秒). 对齐 rag/config.py DEFAULT_TIMEOUT."""
+GIT_DEFAULT_DAYS: int = 7
+"""list_local_commits 默认时间窗口."""
+
+GIT_CMD_TIMEOUT: int = 15
+"""git 子进程超时 (秒). 比 gh CLI 短一半, 本地调用远快于远程 API."""
+
+GIT_DIFF_MAX_LINES: int = 500
+"""read_commit_diff 返回的最大行数, 防止大 commit 爆 context (D22 flag)."""
+
+GIT_MAX_DAYS: int = 365
+"""list_local_commits 允许的最大回溯天数 (前置校验用)."""
 
 
 # ==== Agent Loop 配置 ===================================================
