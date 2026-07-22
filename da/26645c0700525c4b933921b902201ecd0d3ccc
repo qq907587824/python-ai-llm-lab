@@ -1,0 +1,66 @@
+.gitignore
+  s_2e9b475bfbf5e7::t_493de6847fa2b8 25-27 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a6070238fd3e4d32d83fdcf","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Range":[25,27]}]}]}
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "da26645c0700525c4b933921b902201ecd0d3ccc",
+  "prompts": {},
+  "sessions": {
+    "s_2e9b475bfbf5e7": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6a2bc772df98c85933363d98",
+        "model": "openrouter-3o__dev"
+      },
+      "human_author": "Azr <12581624+sfy777@user.noreply.gitee.com>"
+    }
+  },
+  "attestation_metadata": {
+    ".gitignore": [
+      {
+        "hash": "s_2e9b475bfbf5e7::t_493de6847fa2b8",
+        "line_ranges": [
+          {
+            "Range": [
+              25,
+              27
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a6070238fd3e4d32d83fdcf",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Range": [
+                  25,
+                  27
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "remote_transcripts": {
+    "s_2e9b475bfbf5e7": {
+      "tool": "trae",
+      "conversation_id": "6a2bc772df98c85933363d98",
+      "session_id": "6a2bc772df98c85933363d98",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_2e9b475bfbf5e7::t_493de6847fa2b8": {
+      "tool": "trae",
+      "conversation_id": "6a2bc772df98c85933363d98",
+      "session_id": "6a2bc772df98c85933363d98",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    }
+  }
+}
