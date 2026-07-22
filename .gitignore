@@ -22,6 +22,9 @@ htmlcov/
 # Run logs (experiment output, not source)
 logs/
 
+# Third-party skills (external tooling, not project source)
+skill/
+
 # Secrets
 .env
 *.key
