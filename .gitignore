@@ -19,6 +19,9 @@ htmlcov/
 .embed_cache/
 *.npy
 
+# Run logs (experiment output, not source)
+logs/
+
 # Secrets
 .env
 *.key

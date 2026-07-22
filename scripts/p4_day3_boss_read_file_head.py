@@ -16,7 +16,6 @@ scripts/p4_day3_boss_read_file_head.py —— Boss 题: read_file_head
 """
 from __future__ import annotations
 
-from ast import arg
 import json
 from typing import Any
 
@@ -160,7 +159,7 @@ def read_file_head(
         "data": {
             "file_path": file_path,
             "content": content,
-            "line_count": lines,
+            "line_count": len(head_lines),
             "truncated": truncated,
         },
     }

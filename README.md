@@ -1,8 +1,46 @@
-# P3 RAG Mini-Framework
+# python-AI · LLM 应用工程练习集
 
-一个从 Day 1 ~ Day 5 演进而来的**工程化 RAG 框架**,严格约束在 `python-AI/` 目录内。
+Java 后端转型 LLM / Agent 开发的系统性练习仓库，从实验脚本演进为**分层清晰、可测试、可评估**的工程化代码，处处示范"用后端工程方法论做 AI 系统"。
 
-从"实验脚本堆"转型为"分层清晰、可测试、可评估"的 mini-framework,示范 Java 后端视角下的 Python 工程化。
+本仓库包含两个核心项目：
+
+| 项目 | 目录 | 一句话 |
+|---|---|---|
+| **P4 · Tool-Use / 错误恢复 Agent** | `p4_tool_agent/` + `scripts/p4_*` | 手撸 ReAct 的多轮工具调用 Agent，跨 Obsidian（本地文件）+ 本地 Git（子进程）异构工具集，用对照实验量化"错误信息即 Prompt" |
+| **P3 · RAG Mini-Framework** | `rag/` | Day1~Day5 演进的工程化 RAG 框架，覆盖 chunking → embedding → rerank → abstain 完整链路 |
+
+---
+
+## P4 · Tool-Use / 错误恢复 Agent
+
+> 手撸 Function Calling + ReAct loop，未使用 LangChain。核心是**异构工具统一抽象**与**错误恢复能力的定量归因**。
+
+**三个工程亮点：**
+
+1. **异构工具统一抽象**：用统一协议屏蔽"本地文件 IO"与"git 子进程"两类数据源，ReAct loop 无需感知来源（类比 Java Repository）。工具失败统一返回 `{ok, error, hint, retryable}` 结构化错误，把报错设计成 LLM 能消费的下一步引导（类比 `@ExceptionHandler` 统一响应体）。
+
+2. **错误恢复定量实验**：对同一错误注入用例做 n=15/n=19 多次采样求行为分布，量化发现 **Agent"切换工具"能力（~60%）是"修正参数"能力（~10%）的约 6 倍** —— Agent 能理解顺序引导，但难以从工具返回值中提取正确值做参数替换。
+
+3. **对照实验验证"错误信息即 Prompt"**：设计 `P4_HINT_MODE=detailed vs minimal` 两组错误提示做 A/B 对照，剥离 hint 里的"下一步引导"后，工具切换率从 60% 跌到 40%、"秒放弃"失败模式从罕见升至 60%，**量化出一句 hint 引导语约值 20 个百分点的恢复率**。
+
+**核心认知**：LLM Agent 是概率分布而非确定函数，评估必须多次采样求分布；验证器本身就是一套软件工程（经拒答检测 → 实质内容 → grounding 检查三层迭代，修复了"Agent 幻觉复读伪造数据骗过评估"的假阳性）。
+
+```bash
+cd python-AI/
+export ZHIPU_API_KEY=your_key
+# 错误恢复冒烟（默认 detailed hint）
+.venv/bin/python -m scripts.p4_day4_error_recovery_smoke
+# 对照组（minimal hint）
+P4_HINT_MODE=minimal .venv/bin/python -m scripts.p4_day4_error_recovery_smoke
+```
+
+---
+
+## P3 · RAG Mini-Framework
+
+一个从 Day 1 ~ Day 5 演进而来的**工程化 RAG 框架**。
+
+从"实验脚本堆"转型为"分层清晰、可测试、可评估"的 mini-framework，示范 Java 后端视角下的 Python 工程化。
 
 ---
 
@@ -191,5 +229,4 @@ BGE 模型 ~568MB,加载 3-5 秒。每次 rerank 都新建实例 = 慢 30-50 倍
 
 ## 相关文件
 
-- 项目学习笔记: `~/Documents/Obsidian Vault/agent/agent 学习笔记.md`
-- 面试话术沉淀: `~/Documents/Obsidian Vault/agent/面试可用话术.md`
+- 学习笔记与设计决策沉淀在本地 Obsidian（未随仓库发布）。

@@ -27,12 +27,30 @@ Java 类比:
 """
 from __future__ import annotations
 
+import os
 import re
 import subprocess
 from pathlib import Path
 from typing import Any
 
 from p4_tool_agent import config
+
+
+# ==== Part D 对照实验开关: P4_HINT_MODE ==================================
+#
+# D20 假设验证: Agent 错误恢复能力 = f(错误信息质量), 不是 f(模型能力)
+#
+# - detailed (默认): hint 包含"下一步该调什么 tool"的引导 (前期 n=15 采样基线)
+# - minimal:         hint 只说"错了什么", 不给恢复动作 (Part D 对照组)
+#
+# 只影响 Class A 引导性 hint (共 6 处), 不影响格式校验 hint (invalid_argument 等).
+
+HINT_MODE = os.getenv("P4_HINT_MODE", "detailed").lower()
+
+
+def _hint(detailed: str, minimal: str) -> str:
+    """按 P4_HINT_MODE 返回对应粒度的 hint. 对照实验用."""
+    return minimal if HINT_MODE == "minimal" else detailed
 
 
 # ==== 内部工具: subprocess 执行 + 错误归一化 =============================
@@ -83,7 +101,10 @@ def _run_git(args: list[str], cwd: str | None = None) -> dict[str, Any]:
         return {
             "ok": False,
             "error": "repo_not_found",
-            "hint": "传入的 repo_path 不存在. 调 list_local_repos() 看可用仓库.",
+            "hint": _hint(
+                detailed="传入的 repo_path 不存在. 调 list_local_repos() 看可用仓库.",
+                minimal="repo path not found.",
+            ),
             "retryable": True,
             "raw_stderr": stderr,
         }
@@ -91,7 +112,10 @@ def _run_git(args: list[str], cwd: str | None = None) -> dict[str, Any]:
         return {
             "ok": False,
             "error": "not_a_git_repo",
-            "hint": "路径存在但不是 git 仓库 (无 .git 目录). 调 list_local_repos() 看可用仓库.",
+            "hint": _hint(
+                detailed="路径存在但不是 git 仓库 (无 .git 目录). 调 list_local_repos() 看可用仓库.",
+                minimal="not a git repository.",
+            ),
             "retryable": True,
             "raw_stderr": stderr,
         }
@@ -99,7 +123,10 @@ def _run_git(args: list[str], cwd: str | None = None) -> dict[str, Any]:
         return {
             "ok": False,
             "error": "commit_not_found",
-            "hint": "commit hash 无效. 先调 list_local_commits() 拿有效 hash, 不要自己拼.",
+            "hint": _hint(
+                detailed="commit hash 无效. 先调 list_local_commits() 拿有效 hash, 不要自己拼.",
+                minimal="invalid commit hash.",
+            ),
             "retryable": True,
             "raw_stderr": stderr,
         }
@@ -139,7 +166,10 @@ def _validate_repo_path(repo_path: str) -> dict[str, Any] | None:
         return {
             "ok": False,
             "error": "repo_not_found",
-            "hint": f"路径不存在: {repo_path}. 调 list_local_repos() 看可用仓库.",
+            "hint": _hint(
+                detailed=f"路径不存在: {repo_path}. 调 list_local_repos() 看可用仓库.",
+                minimal=f"path not found: {repo_path}.",
+            ),
             "retryable": True,
         }
     if not p.is_dir():
@@ -196,7 +226,10 @@ def _validate_hash(commit_hash: str) -> dict[str, Any] | None:
         return {
             "ok": False,
             "error": "invalid_argument",
-            "hint": f"commit_hash 必须是 4-40 位十六进制. 收到: {commit_hash!r}.",
+            "hint": _hint(
+                detailed=f"commit_hash 必须是 4-40 位十六进制. 收到: {commit_hash!r}.",
+                minimal=f"invalid commit_hash format: {commit_hash!r}.",
+            ),
             "retryable": True,
         }
     return None
@@ -246,7 +279,16 @@ def list_local_commits(
     stdout = res["stdout"].strip()
     if not stdout:
         # 空结果 = 真的没 commit (D2 Obs 1 "假成功但空" 的镜像 —— 但这里已经是"真空", 靠上层解释)
-        return {"ok": True, "data": [], "count": 0}
+        author_suffix = f" (作者过滤: {author})" if author else ""
+        return {
+            "ok": True,
+            "data": [],
+            "count": 0,
+            "hint": _hint(
+                detailed=f"仓库最近 {days} 天没有 commit{author_suffix}. 试试扩大 days 范围, 或调 list_local_repos() 换仓库.",
+                minimal=f"no commits in last {days} days{author_suffix}.",
+            ),
+        }
 
     commits: list[dict[str, str]] = []
     for line in stdout.split("\n"):
