@@ -1,0 +1,749 @@
+scripts/p4_day3_golden_case.py
+  s_2e9b475bfbf5e7::t_9041551eaf24fe 1-90
+.gitignore
+  s_2e9b475bfbf5e7::t_9d1f3557eb682b 22-24 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a6063278fd3e4d32d83fd15","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Range":[22,24]}]}]}
+p4_tool_agent/tools/git.py
+  s_2e9b475bfbf5e7::t_a95ce8315f1297 230 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a588df68fd3e4d32d83fc33","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Single":230}]}]}
+  s_2e9b475bfbf5e7::t_777af26cc9d2c7 282-291 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a588dfe8fd3e4d32d83fc36","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Range":[282,291]}]}]}
+  s_2e9b475bfbf5e7::t_9357b873239703 104-107,115-118,126-129 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a588dc98fd3e4d32d83fc27","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Range":[104,107]},{"Range":[115,118]},{"Range":[126,129]}]}]}
+  s_2e9b475bfbf5e7::t_8604b724b45fbc 229,231-232 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a588de88fd3e4d32d83fc30","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Single":229},{"Range":[231,232]}]}]}
+  s_2e9b475bfbf5e7::t_98f0b89e122a57 169-172 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a588dd48fd3e4d32d83fc2a","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Range":[169,172]}]}]}
+  s_2e9b475bfbf5e7::t_bd558967574ab2 30,39-53 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a588db58fd3e4d32d83fc24","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Single":30},{"Range":[39,53]}]}]}
+  s_2e9b475bfbf5e7::t_b46749b1622a40 54-55
+scripts/p4_day3_boss_read_file_head.py
+  h_d64fc0de5a1f11 162
+scripts/p4_day4_error_recovery_smoke.py
+  s_2e9b475bfbf5e7::t_9f44aa01ba615c 468-475,481-482 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a588e268fd3e4d32d83fc3f","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Range":[468,475]},{"Range":[481,482]}]}]}
+  s_3d9a40d99aa21c::t_b3e2602463c1c7 442-443
+  s_63ad6d079bfb3f::t_0fa8198524f67a 246-251
+  s_928fb961651392::t_eacf1a8b9a16a5 477-478
+  s_cb1fca93c172c0::t_03b4850698282d 430
+  s_3ec32072da3262::t_1a69db213c840d 440
+  s_b2cf2c844c5d5d::t_724a35859d5782 455,460-462
+  s_f14c4aa7bed1df::t_ee602debcdcf21 210
+  s_2e9b475bfbf5e7::t_68b4c90d2f9f2f 79-100,102,105-115,328,422,436,446 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a57586c8fd3e4d32d83fae1","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Range":[79,100]},{"Single":102},{"Range":[105,115]},{"Single":328},{"Single":422},{"Single":436},{"Single":446}]}]}
+  s_9ec152859f0d82::t_2f43d0a8354097 325
+  h_d64fc0de5a1f11 53-54,101,103-104,116-117,119-153,185,209,211-213,215-221,223,255-295,316,320,324,332,339-340,366-374,456-459,476 gitai:{"mixed_line_ranges":[{"Single":101},{"Single":103},{"Range":[116,117]},{"Single":209},{"Single":456},{"Single":476}],"operations":[]}
+  s_2e9b475bfbf5e7::t_0599725a829a29 2 gitai:{"mixed_line_ranges":[{"Single":2}],"operations":[{"operation_id":"6a574ca7d0db90cba8583887","tool_type":"agent","tool_id":"Write","line_ranges":[{"Single":2}]}]}
+  s_2e9b475bfbf5e7::t_98acfef9f48efc 1
+  s_2e9b475bfbf5e7::t_5a38350071fed3 483-485
+README.md
+  s_2e9b475bfbf5e7::t_e1b6fb73342d42 1,3,5-43 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a6063008fd3e4d32d83fd0f","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Single":1},{"Single":3},{"Range":[5,43]}]}]}
+  s_2e9b475bfbf5e7::t_bffe840f99c7c0 232 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a6062f18fd3e4d32d83fd0c","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Single":232}]}]}
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "27a42876fac0b2cda42a52874d173eb8e551633f",
+  "prompts": {},
+  "humans": {
+    "h_d64fc0de5a1f11": {
+      "author": "Azr <12581624+sfy777@user.noreply.gitee.com>"
+    }
+  },
+  "sessions": {
+    "s_2e9b475bfbf5e7": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6a2bc772df98c85933363d98",
+        "model": "openrouter-3o__dev"
+      },
+      "human_author": "Azr <12581624+sfy777@user.noreply.gitee.com>"
+    },
+    "s_3d9a40d99aa21c": {
+      "agent_id": {
+        "tool": "trae-cue",
+        "id": "ai_tab-202607151819098DB6A91ED9356B89EBE1",
+        "model": "default"
+      },
+      "human_author": "Azr <12581624+sfy777@user.noreply.gitee.com>"
+    },
+    "s_3ec32072da3262": {
+      "agent_id": {
+        "tool": "trae-cue",
+        "id": "ai_tab-icr-de69951e-f0e8-4bf7-82e0-834e7719bb43",
+        "model": "default"
+      },
+      "human_author": "Azr <12581624+sfy777@user.noreply.gitee.com>"
+    },
+    "s_63ad6d079bfb3f": {
+      "agent_id": {
+        "tool": "trae-cue",
+        "id": "ai_tab-icr-a6885e71-0a90-45bf-a1c5-192e51020e3a",
+        "model": "default"
+      },
+      "human_author": "Azr <12581624+sfy777@user.noreply.gitee.com>"
+    },
+    "s_928fb961651392": {
+      "agent_id": {
+        "tool": "trae-cue",
+        "id": "ai_tab-icr-2ac60c32-776d-4ad2-9bf4-08db79351729",
+        "model": "default"
+      },
+      "human_author": "Azr <12581624+sfy777@user.noreply.gitee.com>"
+    },
+    "s_9ec152859f0d82": {
+      "agent_id": {
+        "tool": "trae-cue",
+        "id": "ai_tab-icr-3d63778b-733e-4b35-bdcb-ad72ce0be9fc",
+        "model": "default"
+      },
+      "human_author": "Azr <12581624+sfy777@user.noreply.gitee.com>"
+    },
+    "s_b2cf2c844c5d5d": {
+      "agent_id": {
+        "tool": "trae-cue",
+        "id": "ai_tab-icr-9da351eb-66d9-4e3c-9a16-c391e4f68851",
+        "model": "default"
+      },
+      "human_author": "Azr <12581624+sfy777@user.noreply.gitee.com>"
+    },
+    "s_cb1fca93c172c0": {
+      "agent_id": {
+        "tool": "trae-cue",
+        "id": "ai_tab-icr-d2979206-ca9a-4475-a58b-bdef06ed3b0b",
+        "model": "default"
+      },
+      "human_author": "Azr <12581624+sfy777@user.noreply.gitee.com>"
+    },
+    "s_f14c4aa7bed1df": {
+      "agent_id": {
+        "tool": "trae-cue",
+        "id": "ai_tab-icr-b4f00489-a38a-41a0-a402-b71b82fa2f66",
+        "model": "default"
+      },
+      "human_author": "Azr <12581624+sfy777@user.noreply.gitee.com>"
+    }
+  },
+  "attestation_metadata": {
+    ".gitignore": [
+      {
+        "hash": "s_2e9b475bfbf5e7::t_9d1f3557eb682b",
+        "line_ranges": [
+          {
+            "Range": [
+              22,
+              24
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a6063278fd3e4d32d83fd15",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Range": [
+                  22,
+                  24
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "README.md": [
+      {
+        "hash": "s_2e9b475bfbf5e7::t_e1b6fb73342d42",
+        "line_ranges": [
+          {
+            "Single": 1
+          },
+          {
+            "Single": 3
+          },
+          {
+            "Range": [
+              5,
+              43
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a6063008fd3e4d32d83fd0f",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Single": 1
+              },
+              {
+                "Single": 3
+              },
+              {
+                "Range": [
+                  5,
+                  43
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_2e9b475bfbf5e7::t_bffe840f99c7c0",
+        "line_ranges": [
+          {
+            "Single": 232
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a6062f18fd3e4d32d83fd0c",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Single": 232
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "p4_tool_agent/tools/git.py": [
+      {
+        "hash": "s_2e9b475bfbf5e7::t_a95ce8315f1297",
+        "line_ranges": [
+          {
+            "Single": 230
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a588df68fd3e4d32d83fc33",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Single": 230
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_2e9b475bfbf5e7::t_777af26cc9d2c7",
+        "line_ranges": [
+          {
+            "Range": [
+              282,
+              291
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a588dfe8fd3e4d32d83fc36",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Range": [
+                  282,
+                  291
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_2e9b475bfbf5e7::t_9357b873239703",
+        "line_ranges": [
+          {
+            "Range": [
+              104,
+              107
+            ]
+          },
+          {
+            "Range": [
+              115,
+              118
+            ]
+          },
+          {
+            "Range": [
+              126,
+              129
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a588dc98fd3e4d32d83fc27",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Range": [
+                  104,
+                  107
+                ]
+              },
+              {
+                "Range": [
+                  115,
+                  118
+                ]
+              },
+              {
+                "Range": [
+                  126,
+                  129
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_2e9b475bfbf5e7::t_8604b724b45fbc",
+        "line_ranges": [
+          {
+            "Single": 229
+          },
+          {
+            "Range": [
+              231,
+              232
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a588de88fd3e4d32d83fc30",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Single": 229
+              },
+              {
+                "Range": [
+                  231,
+                  232
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_2e9b475bfbf5e7::t_98f0b89e122a57",
+        "line_ranges": [
+          {
+            "Range": [
+              169,
+              172
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a588dd48fd3e4d32d83fc2a",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Range": [
+                  169,
+                  172
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_2e9b475bfbf5e7::t_bd558967574ab2",
+        "line_ranges": [
+          {
+            "Single": 30
+          },
+          {
+            "Range": [
+              39,
+              53
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a588db58fd3e4d32d83fc24",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Single": 30
+              },
+              {
+                "Range": [
+                  39,
+                  53
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "scripts/p4_day4_error_recovery_smoke.py": [
+      {
+        "hash": "s_2e9b475bfbf5e7::t_9f44aa01ba615c",
+        "line_ranges": [
+          {
+            "Range": [
+              468,
+              475
+            ]
+          },
+          {
+            "Range": [
+              481,
+              482
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a588e268fd3e4d32d83fc3f",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Range": [
+                  468,
+                  475
+                ]
+              },
+              {
+                "Range": [
+                  481,
+                  482
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "s_2e9b475bfbf5e7::t_68b4c90d2f9f2f",
+        "line_ranges": [
+          {
+            "Range": [
+              79,
+              100
+            ]
+          },
+          {
+            "Single": 102
+          },
+          {
+            "Range": [
+              105,
+              115
+            ]
+          },
+          {
+            "Single": 328
+          },
+          {
+            "Single": 422
+          },
+          {
+            "Single": 436
+          },
+          {
+            "Single": 446
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a57586c8fd3e4d32d83fae1",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Range": [
+                  79,
+                  100
+                ]
+              },
+              {
+                "Single": 102
+              },
+              {
+                "Range": [
+                  105,
+                  115
+                ]
+              },
+              {
+                "Single": 328
+              },
+              {
+                "Single": 422
+              },
+              {
+                "Single": 436
+              },
+              {
+                "Single": 446
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "h_d64fc0de5a1f11",
+        "line_ranges": [
+          {
+            "Range": [
+              53,
+              54
+            ]
+          },
+          {
+            "Single": 101
+          },
+          {
+            "Range": [
+              103,
+              104
+            ]
+          },
+          {
+            "Range": [
+              116,
+              117
+            ]
+          },
+          {
+            "Range": [
+              119,
+              153
+            ]
+          },
+          {
+            "Single": 185
+          },
+          {
+            "Single": 209
+          },
+          {
+            "Range": [
+              211,
+              213
+            ]
+          },
+          {
+            "Range": [
+              215,
+              221
+            ]
+          },
+          {
+            "Single": 223
+          },
+          {
+            "Range": [
+              255,
+              295
+            ]
+          },
+          {
+            "Single": 316
+          },
+          {
+            "Single": 320
+          },
+          {
+            "Single": 324
+          },
+          {
+            "Single": 332
+          },
+          {
+            "Range": [
+              339,
+              340
+            ]
+          },
+          {
+            "Range": [
+              366,
+              374
+            ]
+          },
+          {
+            "Range": [
+              456,
+              459
+            ]
+          },
+          {
+            "Single": 476
+          }
+        ],
+        "mixed_line_ranges": [
+          {
+            "Single": 101
+          },
+          {
+            "Single": 103
+          },
+          {
+            "Range": [
+              116,
+              117
+            ]
+          },
+          {
+            "Single": 209
+          },
+          {
+            "Single": 456
+          },
+          {
+            "Single": 476
+          }
+        ],
+        "operations": []
+      },
+      {
+        "hash": "s_2e9b475bfbf5e7::t_0599725a829a29",
+        "line_ranges": [
+          {
+            "Single": 2
+          }
+        ],
+        "mixed_line_ranges": [
+          {
+            "Single": 2
+          }
+        ],
+        "operations": [
+          {
+            "operation_id": "6a574ca7d0db90cba8583887",
+            "tool_type": "agent",
+            "tool_id": "Write",
+            "line_ranges": [
+              {
+                "Single": 2
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "remote_transcripts": {
+    "s_2e9b475bfbf5e7": {
+      "tool": "trae",
+      "conversation_id": "6a2bc772df98c85933363d98",
+      "session_id": "6a2bc772df98c85933363d98",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_2e9b475bfbf5e7::t_0599725a829a29": {
+      "tool": "trae",
+      "conversation_id": "6a2bc772df98c85933363d98",
+      "session_id": "6a2bc772df98c85933363d98",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_2e9b475bfbf5e7::t_68b4c90d2f9f2f": {
+      "tool": "trae",
+      "conversation_id": "6a2bc772df98c85933363d98",
+      "session_id": "6a2bc772df98c85933363d98",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_2e9b475bfbf5e7::t_777af26cc9d2c7": {
+      "tool": "trae",
+      "conversation_id": "6a2bc772df98c85933363d98",
+      "session_id": "6a2bc772df98c85933363d98",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_2e9b475bfbf5e7::t_8604b724b45fbc": {
+      "tool": "trae",
+      "conversation_id": "6a2bc772df98c85933363d98",
+      "session_id": "6a2bc772df98c85933363d98",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_2e9b475bfbf5e7::t_9357b873239703": {
+      "tool": "trae",
+      "conversation_id": "6a2bc772df98c85933363d98",
+      "session_id": "6a2bc772df98c85933363d98",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_2e9b475bfbf5e7::t_98f0b89e122a57": {
+      "tool": "trae",
+      "conversation_id": "6a2bc772df98c85933363d98",
+      "session_id": "6a2bc772df98c85933363d98",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_2e9b475bfbf5e7::t_9d1f3557eb682b": {
+      "tool": "trae",
+      "conversation_id": "6a2bc772df98c85933363d98",
+      "session_id": "6a2bc772df98c85933363d98",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_2e9b475bfbf5e7::t_9f44aa01ba615c": {
+      "tool": "trae",
+      "conversation_id": "6a2bc772df98c85933363d98",
+      "session_id": "6a2bc772df98c85933363d98",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_2e9b475bfbf5e7::t_a95ce8315f1297": {
+      "tool": "trae",
+      "conversation_id": "6a2bc772df98c85933363d98",
+      "session_id": "6a2bc772df98c85933363d98",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_2e9b475bfbf5e7::t_bd558967574ab2": {
+      "tool": "trae",
+      "conversation_id": "6a2bc772df98c85933363d98",
+      "session_id": "6a2bc772df98c85933363d98",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_2e9b475bfbf5e7::t_bffe840f99c7c0": {
+      "tool": "trae",
+      "conversation_id": "6a2bc772df98c85933363d98",
+      "session_id": "6a2bc772df98c85933363d98",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "s_2e9b475bfbf5e7::t_e1b6fb73342d42": {
+      "tool": "trae",
+      "conversation_id": "6a2bc772df98c85933363d98",
+      "session_id": "6a2bc772df98c85933363d98",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    }
+  }
+}
